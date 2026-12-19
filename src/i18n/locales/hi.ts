@@ -1339,6 +1339,7 @@ export default {
     'Computing proof of work may take a long time.':
       'कार्य प्रमाण की गणना में काफ़ी समय लग सकता है।',
     'Copy magnet link': 'मैग्नेट लिंक कॉपी करें',
-    '{{count}} files': '{{count}} फ़ाइलें'
+    '{{count}} files': '{{count}} फ़ाइलें',
+    'Hide posts from followed users': 'फ़ॉलो किए गए उपयोगकर्ताओं की पोस्ट छिपाएँ'
   }
 }

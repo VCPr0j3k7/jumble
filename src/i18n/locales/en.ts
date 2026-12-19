@@ -1367,6 +1367,7 @@ export default {
     'Computing proof of work may take a long time.':
       'Computing proof of work may take a long time.',
     'Copy magnet link': 'Copy magnet link',
-    '{{count}} files': '{{count}} files'
+    '{{count}} files': '{{count}} files',
+    'Hide posts from followed users': 'Hide posts from followed users'
   }
 }

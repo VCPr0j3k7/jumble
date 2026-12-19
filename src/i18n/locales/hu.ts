@@ -1354,6 +1354,7 @@ export default {
     'Could not update saved commands': 'Nem sikerült frissíteni a mentett parancsokat',
     'Computing proof of work may take a long time.': 'A Proof of Work kiszámítása sokáig tarthat.',
     'Copy magnet link': 'Magnet hivatkozás másolása',
-    '{{count}} files': '{{count}} fájl'
+    '{{count}} files': '{{count}} fájl',
+    'Hide posts from followed users': 'Követett felhasználók bejegyzéseinek elrejtése'
   }
 }

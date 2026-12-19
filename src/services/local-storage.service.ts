@@ -95,6 +95,7 @@ class LocalStorageService {
   private mutedWords: string[] = []
   private minTrustScore: number = 0
   private minTrustScoreMap: Record<string, number> = {}
+  private hideFollowedUsersMap: Record<string, boolean> = {}
   private hideIndirectNotifications: boolean = false
   private encryptionKeyPrivkeyMap: Record<string, string> = {}
   // Rotated-out encryption keys kept around (per account) so messages still
@@ -466,6 +467,18 @@ class LocalStorageService {
         const map = JSON.parse(minTrustScoreMapStr)
         if (typeof map === 'object' && map !== null) {
           this.minTrustScoreMap = map
+        }
+      } catch {
+        // Invalid JSON, use default
+      }
+    }
+
+    const hideFollowedUsersMapStr = window.localStorage.getItem(StorageKey.HIDE_FOLLOWED_USERS_MAP)
+    if (hideFollowedUsersMapStr) {
+      try {
+        const map = JSON.parse(hideFollowedUsersMapStr)
+        if (typeof map === 'object' && map !== null) {
+          this.hideFollowedUsersMap = map
         }
       } catch {
         // Invalid JSON, use default
@@ -1474,6 +1487,15 @@ class LocalStorageService {
   setMinTrustScoreMap(map: Record<string, number>) {
     this.minTrustScoreMap = map
     window.localStorage.setItem(StorageKey.MIN_TRUST_SCORE_MAP, JSON.stringify(map))
+  }
+
+  getHideFollowedUsersMap() {
+    return this.hideFollowedUsersMap
+  }
+
+  setHideFollowedUsersMap(map: Record<string, boolean>) {
+    this.hideFollowedUsersMap = map
+    window.localStorage.setItem(StorageKey.HIDE_FOLLOWED_USERS_MAP, JSON.stringify(map))
   }
 
   getDefaultRelayUrls() {

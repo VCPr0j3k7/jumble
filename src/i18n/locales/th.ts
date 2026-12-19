@@ -1318,6 +1318,7 @@ export default {
     'Could not update saved commands': 'อัปเดตคำสั่งที่บันทึกไว้ไม่ได้',
     'Computing proof of work may take a long time.': 'การคำนวณหลักฐานการทำงานอาจใช้เวลานาน',
     'Copy magnet link': 'คัดลอกลิงก์ Magnet',
-    '{{count}} files': '{{count}} ไฟล์'
+    '{{count}} files': '{{count}} ไฟล์',
+    'Hide posts from followed users': 'ซ่อนโพสต์จากผู้ใช้ที่คุณติดตาม'
   }
 }

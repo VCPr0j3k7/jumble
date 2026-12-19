@@ -1343,6 +1343,7 @@ export default {
     'Could not update saved commands': 'Kaydedilen komutlar güncellenemedi',
     'Computing proof of work may take a long time.': 'Proof of Work hesaplaması uzun sürebilir.',
     'Copy magnet link': 'Magnet bağlantısını kopyala',
-    '{{count}} files': '{{count}} dosya'
+    '{{count}} files': '{{count}} dosya',
+    'Hide posts from followed users': 'Takip edilen kullanıcıların gönderilerini gizle'
   }
 }

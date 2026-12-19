@@ -1,13 +1,17 @@
 import FeedTabsCustomizeDialog from '@/components/FeedTabsCustomizeDialog'
+import HideFollowedUsersToggle from '@/components/HideFollowedUsersToggle'
 import NoteList, { TNoteListRef } from '@/components/NoteList'
 import Tabs from '@/components/Tabs'
 import TrustScoreFilter from '@/components/TrustScoreFilter'
 import UserAggregationList, { TUserAggregationListRef } from '@/components/UserAggregationList'
 import { SPECIAL_FEED_ID } from '@/constants'
 import { prefersTouchInteraction } from '@/lib/device'
+import { createHideFollowedUsersFilter } from '@/lib/feed-filter'
+import { useFollowList } from '@/providers/FollowListProvider'
 import { useKindFilter } from '@/providers/KindFilterProvider'
 import { useUserPreferences } from '@/providers/UserPreferencesProvider'
 import { useUserTrust } from '@/providers/UserTrustProvider'
+import storage from '@/services/local-storage.service'
 import { TFeedSubRequest, TFeedTabConfig } from '@/types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import KindFilter from '../KindFilter'
@@ -20,7 +24,8 @@ export default function NormalFeed({
   showRelayCloseReason = false,
   disable24hMode = false,
   onRefresh,
-  isPubkeyFeed = false
+  isPubkeyFeed = false,
+  showHideFollowedUsers = false
 }: {
   feedId: string
   subRequests: TFeedSubRequest[]
@@ -29,12 +34,28 @@ export default function NormalFeed({
   disable24hMode?: boolean
   onRefresh?: () => void
   isPubkeyFeed?: boolean
+  showHideFollowedUsers?: boolean
 }) {
   const { getShowKinds } = useKindFilter()
   const { getMinTrustScore } = useUserTrust()
+  const { followingSet } = useFollowList()
   const { feedTabs } = useUserPreferences()
   const feedShowKinds = useMemo(() => getShowKinds(feedId), [getShowKinds, feedId])
   const [temporaryShowKinds, setTemporaryShowKinds] = useState(feedShowKinds)
+  const [hideFollowedUsersMap, setHideFollowedUsersMap] = useState<Record<string, boolean>>(() =>
+    storage.getHideFollowedUsersMap()
+  )
+  const hideFollowedUsers = showHideFollowedUsers && !!hideFollowedUsersMap[feedId]
+  const hideFollowedUsersFilterFn = useMemo(() => {
+    if (!hideFollowedUsers || followingSet.size === 0) return undefined
+    return createHideFollowedUsersFilter(followingSet)
+  }, [hideFollowedUsers, followingSet])
+
+  const handleHideFollowedUsersChange = (checked: boolean) => {
+    const next = { ...hideFollowedUsersMap, [feedId]: checked }
+    setHideFollowedUsersMap(next)
+    storage.setHideFollowedUsersMap(next)
+  }
 
   const visibleTabs = useMemo(
     () => feedTabs.filter((tab) => !tab.hidden && !(tab.builtin === '24h' && disable24hMode)),
@@ -117,6 +138,12 @@ export default function NormalFeed({
             {showTrustScoreFilter && (
               <TrustScoreFilter filterId={feedId} onOpenChange={handleTrustFilterOpenChange} />
             )}
+            {showHideFollowedUsers && (
+              <HideFollowedUsersToggle
+                checked={hideFollowedUsers}
+                onCheckedChange={handleHideFollowedUsersChange}
+              />
+            )}
             {!subRequestsHaveKinds && !tabHasFixedKinds && (
               <KindFilter
                 feedId={feedId}
@@ -139,6 +166,7 @@ export default function NormalFeed({
             showRelayCloseReason={showRelayCloseReason}
             isPubkeyFeed={isPubkeyFeed}
             trustScoreThreshold={trustScoreThreshold}
+            filterFn={hideFollowedUsersFilterFn}
           />
         ) : (
           <NoteList
@@ -150,6 +178,7 @@ export default function NormalFeed({
             showRelayCloseReason={showRelayCloseReason}
             isPubkeyFeed={isPubkeyFeed}
             trustScoreThreshold={trustScoreThreshold}
+            filterFn={hideFollowedUsersFilterFn}
           />
         )
       ) : null}

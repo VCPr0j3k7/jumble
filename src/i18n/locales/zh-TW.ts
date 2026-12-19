@@ -1329,6 +1329,7 @@ export default {
     'Could not update saved commands': '無法更新已儲存的指令',
     'Computing proof of work may take a long time.': '計算工作量證明可能需要較長時間。',
     'Copy magnet link': '複製磁力連結',
-    '{{count}} files': '{{count}} 個檔案'
+    '{{count}} files': '{{count}} 個檔案',
+    'Hide posts from followed users': '隱藏已追蹤使用者的貼文'
   }
 }

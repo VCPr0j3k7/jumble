@@ -1338,6 +1338,7 @@ export default {
     'Could not update saved commands': 'به\u200cروزرسانی فرمان\u200cهای ذخیره\u200cشده ممکن نبود',
     'Computing proof of work may take a long time.': 'محاسبه اثبات کار ممکن است زمان زیادی ببرد.',
     'Copy magnet link': 'کپی لینک مگنت',
-    '{{count}} files': '{{count}} فایل'
+    '{{count}} files': '{{count}} فایل',
+    'Hide posts from followed users': 'پنهان کردن پست‌های کاربران دنبال‌شده'
   }
 }

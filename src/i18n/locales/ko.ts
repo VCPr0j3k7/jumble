@@ -1323,6 +1323,7 @@ export default {
     'Computing proof of work may take a long time.':
       '작업 증명 계산에 시간이 오래 걸릴 수 있습니다.',
     'Copy magnet link': '마그넷 링크 복사',
-    '{{count}} files': '파일 {{count}}개'
+    '{{count}} files': '파일 {{count}}개',
+    'Hide posts from followed users': '팔로우한 사용자의 게시물 숨기기'
   }
 }

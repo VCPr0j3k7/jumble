@@ -6,9 +6,15 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import RelaysFeed from './RelaysFeed'
 
-const feed = vi.hoisted(() => ({ relayUrls: [] as string[] }))
+const feed = vi.hoisted(() => ({
+  relayUrls: [] as string[],
+  feedInfo: undefined as { feedType: 'relays' | 'relay'; id?: string } | undefined
+}))
 const renderNormalFeed = vi.hoisted(() =>
-  vi.fn((_props: { areAlgoRelays: boolean; subRequests: unknown[] }) => null)
+  vi.fn(
+    (_props: { areAlgoRelays: boolean; subRequests: unknown[]; showHideFollowedUsers?: boolean }) =>
+      null
+  )
 )
 
 vi.mock('@/providers/FeedProvider', () => ({ useFeed: () => feed }))
@@ -26,6 +32,8 @@ let root: Root
 
 beforeEach(() => {
   renderNormalFeed.mockClear()
+  feed.relayUrls = []
+  feed.feedInfo = undefined
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal(
     'fetch',
@@ -112,5 +120,23 @@ it('ignores metadata from a relay feed that the user left', async () => {
   expect(renderNormalFeed.mock.lastCall?.[0]).toMatchObject({
     areAlgoRelays: true,
     subRequests: [{ urls: [current], filter: {} }]
+  })
+})
+
+it('enables the hide-followed-users toggle only for relay set feeds', async () => {
+  const relay = 'wss://set-relay.example/'
+  feed.feedInfo = { feedType: 'relays', id: 'set-1' }
+  await selectRelays(relay)
+  await respond(relay, 'ordinary')
+  expect(renderNormalFeed.mock.lastCall?.[0]).toMatchObject({
+    feedId: 'relays-set-1',
+    showHideFollowedUsers: true
+  })
+
+  feed.feedInfo = { feedType: 'relay', id: relay }
+  await selectRelays('wss://single-relay.example/')
+  await respond('wss://single-relay.example/', 'ordinary')
+  expect(renderNormalFeed.mock.lastCall?.[0]).toMatchObject({
+    showHideFollowedUsers: false
   })
 })

@@ -1339,6 +1339,7 @@ export default {
     'Computing proof of work may take a long time.':
       'プルーフオブワークの計算には時間がかかることがあります。',
     'Copy magnet link': 'マグネットリンクをコピー',
-    '{{count}} files': '{{count}} ファイル'
+    '{{count}} files': '{{count}} ファイル',
+    'Hide posts from followed users': 'フォローしているユーザーの投稿を非表示'
   }
 }

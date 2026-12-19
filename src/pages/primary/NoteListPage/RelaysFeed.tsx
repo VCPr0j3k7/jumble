@@ -50,6 +50,7 @@ export default function RelaysFeed() {
       subRequests={[{ urls: relayUrls, filter: {} }]}
       areAlgoRelays={relayUrls.length === 0 || !!relayMode?.areAlgoRelays}
       showRelayCloseReason
+      showHideFollowedUsers={feedInfo?.feedType === 'relays'}
     />
   )
 }

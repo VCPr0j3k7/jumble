@@ -1347,6 +1347,7 @@ export default {
     'Computing proof of work may take a long time.':
       'Calcular a prova de trabalho pode levar muito tempo.',
     'Copy magnet link': 'Copiar link magnet',
-    '{{count}} files': '{{count}} arquivos'
+    '{{count}} files': '{{count}} arquivos',
+    'Hide posts from followed users': 'Ocultar publicações de usuários seguidos'
   }
 }

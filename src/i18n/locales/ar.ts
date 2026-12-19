@@ -1329,6 +1329,7 @@ export default {
     '{{count}} files': '{{count}} ملف',
     '{{count}} files_two': 'ملفان',
     '{{count}} files_few': '{{count}} ملفات',
-    '{{count}} files_many': '{{count}} ملفًا'
+    '{{count}} files_many': '{{count}} ملفًا',
+    'Hide posts from followed users': 'إخفاء المنشورات من الحسابات التي تتابعها'
   }
 }

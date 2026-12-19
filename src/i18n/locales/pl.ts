@@ -1357,6 +1357,7 @@ export default {
       'Obliczenie dowodu pracy może zająć dużo czasu.',
     'Copy magnet link': 'Kopiuj link magnet',
     '{{count}} files': '{{count}} plików',
-    '{{count}} files_few': '{{count}} pliki'
+    '{{count}} files_few': '{{count}} pliki',
+    'Hide posts from followed users': 'Ukryj posty obserwowanych użytkowników'
   }
 }

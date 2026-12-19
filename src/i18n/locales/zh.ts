@@ -1329,6 +1329,7 @@ export default {
     'Could not update saved commands': '无法更新已保存的命令',
     'Computing proof of work may take a long time.': '计算工作量证明可能需要较长时间。',
     'Copy magnet link': '复制磁力链接',
-    '{{count}} files': '{{count}} 个文件'
+    '{{count}} files': '{{count}} 个文件',
+    'Hide posts from followed users': '隐藏已关注用户的帖子'
   }
 }

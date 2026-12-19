@@ -1349,6 +1349,7 @@ export default {
     'Copy magnet link': 'Копировать magnet-ссылку',
     '{{count}} files': '{{count}} файлов',
     '{{count}} files_one': '{{count}} файл',
-    '{{count}} files_few': '{{count}} файла'
+    '{{count}} files_few': '{{count}} файла',
+    'Hide posts from followed users': 'Скрывать посты подписанных пользователей'
   }
 }
